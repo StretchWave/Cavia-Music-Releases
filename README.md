@@ -30,7 +30,7 @@ Built with Tauri 2, React, TypeScript, and Rust — engineered for fast native p
 | Platform | Package | Size | SHA-256 |
 | --- | --- | ---: | --- |
 | **Windows 10 / 11 (x64)** | [`Cavia.Music_2.0.0_x64-setup.exe`](https://github.com/StretchWave/Cavia-Music-Releases/releases/download/v2.0.0/Cavia.Music_2.0.0_x64-setup.exe) | 6.43 MiB | `4C22BB604EDD898C4477927E1C2E91CB237F3B7EE227FC79D427DDAEF95095E5` |
-| **Android (ARM64, 16 KB aligned)** | [`Cavia-android-arm64.apk`](https://github.com/StretchWave/Cavia-Music-Releases/releases/download/v2.0.0/Cavia-android-arm64.apk) | 18.52 MiB | `3A06B8B9030AF143949876140E76FD0253A4873EFFDE702CD36A271BE86FAC80` |
+| **Android (ARM64, 16 KB aligned)** | [`Cavia-android-arm64.apk`](https://github.com/StretchWave/Cavia-Music-Releases/releases/download/v2.0.0/Cavia-android-arm64.apk) | 18.55 MiB | `13D14FD8990D6C54D40FDF02D3913B1B51E71F1B8F3F349C1FAAC6DBEDCA3E6C` |
 
 ### Install notes
 
