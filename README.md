@@ -19,26 +19,36 @@ Built with Tauri 2, React, TypeScript, and Rust — engineered for fast native p
   </a>
 </p>
 
-**[Download Latest Release →](https://github.com/StretchWave/Cavia-Music-Releases/releases/latest)**
+**[Browse Releases →](https://github.com/StretchWave/Cavia-Music-Releases/releases)**
 
 </div>
 
 ---
 
-## Downloads — v2.0.0
+## Downloads
 
-| Platform | Package | Size | SHA-256 |
-| --- | --- | ---: | --- |
-| **Windows 10 / 11 (x64)** | [`Cavia.Music_2.0.0_x64-setup.exe`](https://github.com/StretchWave/Cavia-Music-Releases/releases/download/v2.0.0/Cavia.Music_2.0.0_x64-setup.exe) | 6.43 MiB | `4C22BB604EDD898C4477927E1C2E91CB237F3B7EE227FC79D427DDAEF95095E5` |
-| **Android (ARM64, 16 KB aligned)** | [`Cavia-android-arm64.apk`](https://github.com/StretchWave/Cavia-Music-Releases/releases/download/v2.0.0/Cavia-android-arm64.apk) | 18.55 MiB | `13D14FD8990D6C54D40FDF02D3913B1B51E71F1B8F3F349C1FAAC6DBEDCA3E6C` |
+| Platform | Version | Package | Size | SHA-256 |
+| --- | :---: | --- | ---: | --- |
+| **Windows 10 / 11 (x64)** | `v2.1.0` | `Cavia Music_2.1.0_x64-setup.exe` *(check [Releases](https://github.com/StretchWave/Cavia-Music-Releases/releases))* | 24.25 MiB | `106E57A560182EAC86A8C467A6B9C1C843325073EAC995EB6073BBA9F33B186F` |
+| **Android (ARM64, 16 KB aligned)** | `v2.0.0` | [`Cavia-android-arm64.apk`](https://github.com/StretchWave/Cavia-Music-Releases/releases/download/v2.0.0/Cavia-android-arm64.apk) | 18.55 MiB | `13D14FD8990D6C54D40FDF02D3913B1B51E71F1B8F3F349C1FAAC6DBEDCA3E6C` |
+
+### What's new in v2.1.0 (Windows)
+
+- **Cavia Dancers in release builds** — Fixed a Content Security Policy issue (`connect-src 'self'`) that prevented the floating beat-reactive character overlay from loading its manifest and sprites outside development mode. *(The larger installer size reflects bundled dancer animation assets.)*
+- **Desktop Discord Rich Presence** — Opt-in integration in **Settings → Playback** that shares your currently playing track (with playback-speed-adjusted progress bar and Private Session respect) over Discord's local desktop IPC socket. No Discord login or token is required — supply a free 17–20 digit Discord Developer Portal Application ID.
+- **Persistent Import History & placeholder workflow** — Spotify and YouTube Music playlist imports persist in **Import History** across restarts (reconciling interrupted jobs cleanly and backfilling existing imported playlists), let you **Add to Liked Songs** while keeping unmatched songs as explicit non-playable placeholders (never synced to the cloud), add manual **Find song** / **Search myself** across local files and YouTube Music, and provide bulk **Select placeholders** / **Remove placeholders** in both Playlists and Liked Songs.
+- **Duplicate import card fix** — Eliminated a state race where starting a playlist import showed two cards (`ACTIVE (2)`) with one stuck at `0%`.
+- **Safer startup & upgrade handling** — Added a schema guard when an older build encounters a newer SQLite database (leaves user data untouched) and a native Windows error dialog so release startup failures never exit silently.
+- **Playlist deletion discoverability** — Added **Delete playlist** directly inside the **⋯ Playlist options** menu (in addition to **Manage tracks**).
 
 ### Install notes
 
 - **Windows:** The NSIS installer is currently unsigned (no Authenticode certificate yet), so Windows SmartScreen may show a warning. Click **More info → Run anyway** only after verifying the SHA-256 checksum above.
   ```powershell
-  Get-FileHash .\Cavia.Music_2.0.0_x64-setup.exe -Algorithm SHA256
+  Get-FileHash ".\Cavia Music_2.1.0_x64-setup.exe" -Algorithm SHA256
   ```
-- **Android:** Signed release APK (R8-optimized, `compileSdk 37`, 16 KB page-size aligned for modern Android 15–17 devices). Allow installation from unknown sources when opening the APK.
+  - **Upgrading from an older v2.0.0 build:** Install `v2.1.0` directly to keep your library, playlists, and settings intact (if you used a dev build with schema `v40`/`v41`, `v2.1.0` resolves the mismatch cleanly).
+- **Android:** Signed `v2.0.0` release APK (R8-optimized, `compileSdk 37`, 16 KB page-size aligned for modern Android 15–17 devices). Allow installation from unknown sources when opening the APK.
   - *Upgrading from an older debug-signed build?* Android requires uninstalling the debug build once because the signing certificates differ (uninstalling clears local app data on that device).
   - Verify checksum: `sha256sum Cavia-android-arm64.apk`
 
@@ -53,18 +63,20 @@ Built with Tauri 2, React, TypeScript, and Rust — engineered for fast native p
   - **True sample-accurate gapless playback** across both Windows and Android.
   - **Equal-power crossfade** (`Off` to `12 s`), variable playback speed, disc swipe scrubbing, deterministic shuffle, repeat (`Off` / `All` / `One`), and durable queue/position restore across restarts.
 - **Online search & progressive streaming** — Integrated YouTube Music search and progressive M4A playback with bounded retries, cooldown handling, cache pruning, and offline fallback to verified cached and local tracks. *(Uses undocumented endpoints; availability may change.)*
-- **Spotify public playlist import** — Import public playlists with track matching, duplicate/order preservation, review queue for ambiguous matches, and transactional rollback on failure.
+- **Spotify & YouTube Music playlist import** — Import public playlists with persistent Import History, background track matching, duplicate/order preservation, **Add to Liked Songs**, manual placeholder search/resolution, bulk placeholder removal, and transactional rollback on failure.
+- **Cavia Dancers (Windows)** — Optional floating transparent character overlay that dances to the beat using on-device rhythm analysis and genre resolution, with Dynamic/Fixed modes, adjustable size, lock position, and hide-when-paused controls.
+- **Discord Rich Presence (desktop)** — Optional local IPC listening status with track/artist/app display modes, speed-aware progress bar, online HTTPS cover art passthrough (local files stay on disk), and Private Session integration.
 - **Synchronized lyrics** — Embedded tag priority (`USLT`, millisecond `SYLT`, Vorbis, MP4) with LRCLIB fallback, offline SQLite caching, LRC offset/word-timing parsing, click-to-seek, and speed-aligned highlighting.
 - **System media integration** — Windows SMTC metadata/transport integration, desktop system tray keepalive, Android foreground transport notification with a synchronized Like heart button, lock-screen controls, and background playback.
 - **Optional cloud sync, Social & Connect** — When configured and signed in: cross-device library sync with durable outbox & tombstones, private listening controls, direct messaging with OS notifications & inline quick replies, interactive music share cards, **Cavia Connect**, and synchronized **Together** listening. Refresh tokens stay in platform secure storage (Windows Credential Manager / Android Keystore), never plaintext SQLite.
-- **Safe upgrades & storage hygiene** — Automatic WAL-aware SQLite snapshots before schema migrations, orphaned artwork cleanup tools, and streaming cache controls.
+- **Safe upgrades & storage hygiene** — Automatic WAL-aware SQLite snapshots before schema migrations, newer-database compatibility checks, native Windows startup error dialogs, orphaned artwork cleanup tools, and streaming cache controls.
 - **Customizable visual system** — *Afterglow* and *Analog* themes, optional dynamic artwork accents, string/groove vs. straight seek bars, standard/compact track spacing, and full / reduced / off motion controls.
 
 ---
 
 ## Screenshots
 
-<sub>Captured cleanly from the current v2.0.0 UI with no fabricated tracks or sample music content.</sub>
+<sub>Captured cleanly from the v2.0.0 UI with no fabricated tracks or sample music content. Updated v2.1.0 screenshots (including Cavia Dancers, Import History, and Discord Rich Presence settings) are pending.</sub>
 
 ### Desktop (Windows — 1440×900)
 
@@ -98,17 +110,18 @@ Adaptive vector launcher artwork built for Windows, legacy Android, Android 13+ 
 
 ---
 
-## Current status & known notes (v2.0.0)
+## Current status & known notes (v2.1.0)
 
-Automated checks passing for this build:
-- Rust formatting, all-target compilation, `clippy` (3 intentional boundary warnings), `396` unit tests (`13` ignored), `5` integration tests, and `182` JS unit tests.
-- `28` Chromium responsive/accessibility views (`0` overflow or accessibility issues), `33` PostgreSQL migrations / `8` SQL verification suites, and `npm audit --omit=dev` (`0` vulnerabilities).
-- Windows upgrade recovery tested across two launches; Android ARM64 streaming, background/screen-off playback, gapless transition (emulator), and non-destructive upgrade/relaunch (Android 17 hardware) verified.
+Verified for Windows `v2.1.0`:
+- `cargo fmt --check`, `cargo check` (zero warnings), targeted Rust unit suites (`discord_rpc`, `library_upgrade`, `spotify`, `add_playlist_to_liked`), and `npm run tauri:build:windows` (`exit 0`).
+- Live `v2.1.0` release WebView2 verification confirmed `http://tauri.localhost/` and `http://tauri.localhost/dancer.html` load cleanly with `manifestStatus: 200` and rendered dancer pixels.
+- Prior `v2.0.0` verification remains recorded for Android ARM64 streaming, background/screen-off playback, gapless transition (emulator), and non-destructive upgrade/relaunch (Android 17 hardware).
 
 Things still being exercised in real-world daily use:
+- Live Discord Rich Presence handshake with a real Discord Developer Portal Application ID.
+- Interactive end-to-end walkthrough of persistent Import History, **Add to Liked Songs**, placeholder search/removal, and **⋯ → Delete playlist** inside the packaged `v2.1.0` app.
 - Audible speaker listening checks for crossfade and gapless transitions.
 - Wired/Bluetooth output unplug & reconnect, live Windows SMTC seek/next/previous keys, Android calls/audio focus/battery restrictions, physical headset buttons, and real-world slow mobile networks.
-- Visual confirmation of the new Dual Resonance Android launcher & notification icons on hardware and extended playback battery/memory profiling.
 - Multi-device hosted cloud sync, messaging, Connect, and Together verification with real accounts.
 - Windows Authenticode and Tauri auto-updater signing keys are not yet attached to this build.
 
